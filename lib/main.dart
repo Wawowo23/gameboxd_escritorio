@@ -1,11 +1,10 @@
-import 'package:escritorio_gameboxd/config/routes/app_router.dart';
-import 'package:escritorio_gameboxd/providers/contenido_provider.dart';
-import 'package:escritorio_gameboxd/providers/user_provider.dart';
+import 'package:examen_t3_programacion/providers/bnb_provider.dart';
+import 'package:examen_t3_programacion/providers/usuario_provider.dart';
+import 'package:examen_t3_programacion/router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 void main() {
-  
   runApp(AppState());
 }
 
@@ -17,10 +16,10 @@ class AppState extends StatelessWidget {
     return MultiProvider(
     providers: [
       ChangeNotifierProvider(
-        create: (_) => UserProvider(),
+        create: (_) => UsuarioProvider(),
         ),
         ChangeNotifierProvider(
-        create: (_) => ContenidoProvider(),
+        create: (_) => BnbProvider(),
         ),
         
     ],
@@ -34,27 +33,11 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final appRouter = createRouter('/');
     return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
       routerConfig: appRouter,
-      themeMode: ThemeMode.dark,
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(colorSchemeSeed: Color.fromRGBO(255, 72, 87, 1)),
       
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: Colors.red,
-        brightness: Brightness.light,
-      ),
-
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: Colors.red,
-        brightness: Brightness.dark,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.red,
-          foregroundColor: Colors.white,
-        ),
-      ),
     );
   }
 }

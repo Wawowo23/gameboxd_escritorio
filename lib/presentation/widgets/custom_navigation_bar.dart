@@ -22,15 +22,15 @@ class CustomNavigationBar extends StatelessWidget {
 }
 
 final List<BottomNavigationBarItem> _iconos = [
-  BottomNavigationBarItem(icon: Icon(Icons.home),label: 'Inicio'),
-  BottomNavigationBarItem(icon: Icon(Icons.list),label: 'Listas'),
-  BottomNavigationBarItem(icon: Icon(Icons.text_snippet_outlined),label: 'Reviews'),
+  BottomNavigationBarItem(icon: Icon(Icons.search_outlined),label: 'Explora'),
+  BottomNavigationBarItem(icon: Icon(Icons.favorite_outline),label: 'Favoritos'),
+  BottomNavigationBarItem(icon: Icon(Icons.badge_outlined),label: 'Reservas'),
   BottomNavigationBarItem(icon: Icon(Icons.person),label: 'Perfil'),
 ];
 
 final List<String> _links = [
-  '/home',
-  '/lists',
-  '/reviews',
-  '/profile'
+  '/explora_page',
+  '/favoritos',
+  '/reservas',
+  '/perfil'
 ];
